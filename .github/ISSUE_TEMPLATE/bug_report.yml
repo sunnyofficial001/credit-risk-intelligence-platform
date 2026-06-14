@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible issue in the platform.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the platform. Please include enough detail for us to reproduce the issue safely.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the issue and the user impact.
+      placeholder: The dashboard crashes when...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps, inputs, or API calls needed to reproduce the bug.
+      placeholder: |
+        1. Go to...
+        2. Submit...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Share the runtime context that helps us investigate.
+      placeholder: Browser, OS, Python version, frontend/backend branch, API payload, etc.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste relevant logs, stack traces, or add screenshots if available.

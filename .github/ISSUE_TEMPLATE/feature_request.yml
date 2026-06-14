@@ -1,0 +1,37 @@
+name: Feature request
+description: Propose an enhancement or new capability for the platform.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share the use case and the value it would unlock. Clear problem statements help us prioritize well.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What gap or pain point should this feature address?
+      placeholder: Today, users cannot...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the feature, workflow, or UX improvement you want.
+      placeholder: Add a view that...
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: Expected value
+      description: Explain the user or business benefit.
+      placeholder: This would reduce manual work by...
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Note any other approaches you evaluated.

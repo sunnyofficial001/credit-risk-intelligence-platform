@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend:
+    name: Backend Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Compile Python modules
+        run: python -m compileall api data eval features models monitoring risk_analytics scripts validation
+      - name: Run tests
+        run: pytest tests/ -v --tb=short
+      - name: Validate API schemas
+        run: python -c "from api.schemas import LoanApplication, ScoreResponse; print('Schemas OK')"
+
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Build frontend
+        working-directory: frontend
+        run: npm run build
+
+  docs:
+    name: Documentation Sanity Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repository documentation assets
+        run: |
+          python -c "from pathlib import Path; root=Path('.'); required=['README.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','LICENSE','data/README_DATASET.md','docs/API_DOCUMENTATION.md','docs/ARCHITECTURE.md','docs/AUDIT_REPORT.md','docs/COMPLIANCE_GUIDE.md','docs/DEPLOYMENT.md','docs/EXPLAINABILITY_GUIDE.md','docs/GOVERNANCE_GUIDE.md','docs/MONITORING_GUIDE.md','docs/MODEL_DOCUMENTATION.md','docs/PORTFOLIO_COPY.md','docs/ROADMAP.md','docs/SECURITY.md','docs/SYSTEM_DESIGN.md','.github/ISSUE_TEMPLATE/bug_report.yml','.github/ISSUE_TEMPLATE/feature_request.yml','.github/pull_request_template.md']; missing=[p for p in required if not (root / p).exists()]; assert not missing, f'Missing docs: {missing}'; images=['docs/images/hero-banner.png','docs/images/dashboard-preview.png','docs/images/risk-assessment.png','docs/images/portfolio-analytics.png','docs/images/monitoring-center.png','docs/images/governance-center.png','docs/images/compliance-center.png','docs/images/architecture-diagram.png']; missing_images=[p for p in images if not (root / p).exists()]; assert not missing_images, f'Missing images: {missing_images}'; print('Documentation assets verified')"

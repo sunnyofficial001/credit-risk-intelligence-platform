@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+venv/
+.venv/
+
+# Models
+*.pkl
+*.joblib
+
+# MLflow
+mlflow_experiments/
+!mlflow_experiments/.gitkeep
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+test_output.txt
+
+# IDE
+.vscode/
+.idea/
+
+# Installers
+*.exe
+*.msi
+
+# Data
+data/**/*.csv

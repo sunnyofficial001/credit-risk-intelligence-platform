@@ -35,7 +35,7 @@ jobs:
         run: python -m pytest tests/ -v --tb=short --junitxml=reports/test-results.xml
 
       - name: Upload test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results-backend

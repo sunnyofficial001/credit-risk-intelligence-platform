@@ -9,7 +9,7 @@ optuna==3.6.1
 imbalanced-learn==0.12.2
 
 # ─── ML Experiment Tracking ──────────────────────────────────────────────────
-mlflow==2.11.3
+mlflow==3.15.0
 
 # ─── FastAPI Web Server ───────────────────────────────────────────────────────
 fastapi==0.110.1

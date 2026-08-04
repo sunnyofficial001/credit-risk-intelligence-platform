@@ -1,0 +1,63 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# ─── Environment ──────────────────────────────────────────────────────────────
+.env
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# ─── Generated Assets ─────────────────────────────────────────────────────────
+take_screenshots.py
+reports/
+*.sqlite3
+*.db
+
+# ─── Models & Experiments ─────────────────────────────────────────────────────
+*.pkl
+*.joblib
+mlflow_experiments/
+!mlflow_experiments/.gitkeep
+mlruns/
+
+# ─── Frontend ─────────────────────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.env.local
+
+# ─── Docker ───────────────────────────────────────────────────────────────────
+.dockerignore
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+test_output.txt
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ─── Installers ───────────────────────────────────────────────────────────────
+*.exe
+*.msi
+
+# ─── Data (raw CSVs never committed — use DVC or object storage) ──────────────
+data/**/*.csv

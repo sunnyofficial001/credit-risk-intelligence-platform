@@ -1,0 +1,30 @@
+name: 🛡️ Security Vulnerability Report
+description: Report a security vulnerability or potential sensitive data issue
+title: "[SECURITY] "
+labels: ["security", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep the Credit Risk Intelligence Platform secure.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Vulnerability Summary
+      description: Provide a clear and concise summary of the potential vulnerability.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Detailed steps to reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Potential Impact
+      description: What could an attacker achieve by exploiting this issue?
+    validations:
+      required: true

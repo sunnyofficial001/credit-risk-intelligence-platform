@@ -1,0 +1,15 @@
+# Global repository owners
+* @sunnyofficial001
+
+# Machine Learning & Analytics code
+/models/ @sunnyofficial001
+/features/ @sunnyofficial001
+/eval/ @sunnyofficial001
+/monitoring/ @sunnyofficial001
+/risk_analytics/ @sunnyofficial001
+
+# Backend API
+/api/ @sunnyofficial001
+
+# Frontend Application
+/frontend/ @sunnyofficial001

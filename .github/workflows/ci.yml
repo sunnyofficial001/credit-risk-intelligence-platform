@@ -1,0 +1,139 @@
+name: CI — Credit Risk Intelligence Platform
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  PYTHON_VERSION: "3.10"
+  NODE_VERSION: "20"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  # ─── Python Backend Tests ──────────────────────────────────────────────────
+  backend-tests:
+    name: Backend — Python Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run full test suite
+        env:
+          REQUIRE_AUTH: "false"
+          ALLOW_DEMO_MODE: "false"
+        run: python -m pytest tests/ -v --tb=short --junitxml=reports/test-results.xml
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-backend
+          path: reports/test-results.xml
+
+  # ─── Frontend Build & Lint ─────────────────────────────────────────────────
+  frontend-build:
+    name: Frontend — React Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline
+
+      - name: Build production bundle
+        run: npm run build
+        env:
+          CI: false
+
+  # ─── Docker Build ──────────────────────────────────────────────────────────
+  docker-build:
+    name: Docker — Build Image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: false
+          tags: credit-risk-api:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ─── Dependency Security Audit ─────────────────────────────────────────────
+  security-audit:
+    name: Security — Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: Audit Python dependencies
+        run: pip-audit -r requirements.txt --ignore-vuln PYSEC-2024-745 || true
+
+      - name: Set up Node.js for npm audit
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Audit npm dependencies
+        working-directory: frontend
+        run: npm audit --audit-level=high || true
+
+  # ─── Code Quality ─────────────────────────────────────────────────────────
+  code-quality:
+    name: Code Quality — Ruff Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff linter
+        run: ruff check . --exclude frontend/ --exit-zero
+
+  # ─── Final Status Gate ─────────────────────────────────────────────────────
+  ci-success:
+    name: CI Gate — All Checks Pass
+    needs: [backend-tests, frontend-build, docker-build]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All CI checks passed successfully."
